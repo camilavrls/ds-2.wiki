@@ -1,6 +1,6 @@
 # Modelo de Domínio:
 
-![image](https://github.com/user-attachments/assets/d5520dd8-3ae2-469e-813d-3345d7aa6c10)
+![image](https://github.com/user-attachments/assets/cf7a0584-d840-406a-a3b6-dd0d1c4b4d81)
 O modelo de domínio foi desenvolvido por duas formas principais: categorias e substantivos. Utilizamos a leitura dos casos de uso, de forma a identificar os substantivos que teriam potencial de virar classes dentro do nosso sistema. E utilizamos as categorias Atores no caso de uso (Usuário e Administrador), Registros de trabalho (Tarefa, Foto, Calendário), Outros sistemas colaboradores (Notificação).
 
 
