@@ -1,29 +1,25 @@
 ## Crie um diagrama de sequência de projeto, considerando o caso de uso principal do sistema.
 O caso de uso principal do sistema é o caso de uso de "Check-in de Tarefa", o morador abre o aplicativo, seleciona uma tarefa e marca como concluída, anexando uma foto como comprovação. O sistema salva a tarefa concluída, move-a para a lista de finalizadas e envia uma notificação aos outros moradores, informando sobre a conclusão. Esse fluxo garante que a tarefa seja registrada e comunicada de forma segura e eficiente.
 <br>
-<img width="1072" alt="image" src="https://github.com/user-attachments/assets/29a1ddc6-3dd5-4108-9c4b-d9269614f62e">
+![image](https://github.com/user-attachments/assets/b6c2065b-a80c-4f9e-a50b-8a3661b61e93)
 
 ## Aplique padrões GRASP para definir adequadamente responsabilidades aos objetos.
 Para definir adequadamente responsabilidades, foram aplicados os seguintes padrões GRASP:
 
-Controlador:
-O objeto Aplicativo é responsável por coordenar as ações do usuário, receber a solicitação de check-in de tarefa, gerenciar a validação e autenticação, e encaminhar as solicitações ao servidor e demais serviços. Como controlador, ele centraliza o fluxo do caso de uso principal e garante que cada ação seja processada corretamente.
+A Controller é definida como o padrão de Controlador e centraliza o fluxo do caso de uso, recebendo as interações do usuário e repassando responsabilidades para outros objetos. Ela gerencia e atualiza o status da Tarefa e sua associação com a Foto da tarefa concluída. Além disso, aciona o serviço de Notificação quando outras tarefas são concluídas por moradores.
 <br>
 
-Especialista na Informação:
-O objeto Servidor é o especialista que possui as informações necessárias para armazenar o status da tarefa e a foto do usuário. Ele recebe e processa os dados da tarefa e os armazena de forma segura. Esse padrão também é aplicado ao objeto Tarefa, que possui informações sobre o status da tarefa.
+A View é a interface com o usuário, definida como padrão de Indireção, e tem a responsabilidade de exibir as telas para o usuário, mostrando as opções disponíveis no aplicativo, como listar tarefas, concluir tarefas, entre outras. Esse padrão permite que a interface com o usuário seja uma camada intermediária, sem necessidade de conter lógica de negócios.
 <br>
 
-Fabricação (Invenção Pura):
-O objeto de Notificação é uma classe de suporte criada para enviar notificações push aos moradores. Em vez de deixar essa função no aplicativo ou no servidor, a criação dessa classe mantém a coerência da aplicação e reduz o acoplamento dos objetos, mantendo o Princípio da Responsabilidade Única.
+A Tarefa é definida como o padrão de Especialista na Informação e é responsável por armazenar e gerenciar as informações específicas de cada tarefa, mantendo os dados das tarefas dos moradores atualizados.
 <br>
 
-Variações Protegidas:
-A estrutura do sistema prevê a possibilidade de variações, como a substituição do Serviço de Notificação por outro serviço. O uso de interfaces e de uma arquitetura com baixo acoplamento permite essas alterações sem impactar o funcionamento do sistema.
+O objeto Foto segue o padrão de Fabricação (ou Invenção Pura) e é responsável por representar e armazenar a foto que foi anexada pelo usuário como comprovação de uma tarefa concluída. Esse padrão foi aplicado, pois a Foto foi criada para atender à necessidade de armazenar uma imagem como comprovação de uma tarefa, sem sobrecarregar o objeto Tarefa com responsabilidades adicionais.
 <br>
 
-Acoplamento Baixo:
-Ao manter as responsabilidades bem definidas, o sistema minimiza as dependências entre objetos. Por exemplo, o aplicativo não precisa conhecer os detalhes do armazenamento de dados ou da notificação, pois essas responsabilidades estão isoladas em classes específicas.
+O objeto Notificação é um envio de alertas e também segue o padrão de Indireção. Esse objeto tem a responsabilidade de enviar notificações aos outros moradores quando alguém conclui uma tarefa. Ele atua como intermediário para a comunicação de eventos aos usuários, isolando a funcionalidade de notificações do resto da lógica da aplicação.
 
 ## Descreva como os padrões foram aplicados e o motivo de sua utilização.
-Os padrões foram aplicados para garantir uma estrutura modular de baixo acoplamento, facilitando a manutenção e a evolução do sistema. O uso do Controlador no aplicativo centraliza as operações, o que facilita a coordenação das ações do usuário e a comunicação com outros componentes. A aplicação de Especialista na Informação preserva a clareza, enquanto a Fabricação cria uma separação lógica para funcionalidades como notificações. Por fim, os princípios de Acoplamento Baixo e Variações Protegidas suportam uma arquitetura que é resiliente a mudanças e escalável.
+Os padrões foram aplicados para garantir uma estrutura modular de baixo acoplamento, facilitando a manutenção e a evolução do sistema. O uso do Controlador na Controller Indireçãoa as operações, o que facilita a coordenação das ações do usuário e a comunicação com outros componentes. A aplicação de Especialista na Informação em Tarefa preserva a clareza, enquanto o padrão Fabricação aplicado em Foto cria uma separação lógica para funcionalidades específicas, como o armazenamento de comprovações visuais das tarefas.
+Além disso, o padrão Indireção foi aplicado em View e Notificação. A View atua como uma camada intermediária entre o usuário e a Controller, isolando a interface da lógica de negócios e permitindo futuras modificações na interface sem impactar o funcionamento central do sistema. A Notificação, por sua vez, aplica Indireção para gerenciar o envio de alertas aos moradores, mantendo a funcionalidade de notificações desacoplada da lógica do sistema.
