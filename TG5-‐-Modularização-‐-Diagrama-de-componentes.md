@@ -1,0 +1,6 @@
+## Elabore uma visão de alto nível do sistema do projeto, utilizando o diagrama de componentes. 
+
+![image](https://github.com/user-attachments/assets/6b3a98cd-9bd4-46c8-9f45-10bfba98ce54)
+
+## Descreva o motivo de um componente estar conectado a outro.
+As conexões entre os componentes do sistema de gestão de tarefas domésticas são essenciais para garantir o fluxo de informações e a integração das funcionalidades. A Interface do Usuário depende do Controlador de Tarefas para exibir e manipular as atividades, enquanto o Controlador de Tarefas aciona o módulo de Notificações para enviar alertas e lembretes aos usuários. Além disso, o Controlador interage com o Armazenamento de Fotos para guardar imagens anexadas como comprovação de tarefas concluídas e acessa o SGBD para registrar e consultar dados sobre tarefas e usuários. O módulo de Notificações, por sua vez, se conecta ao SGBD para manter um histórico de alertas e verificar as preferências dos usuários. O Armazenamento de Fotos também utiliza o SGBD para salvar as imagens de forma persistente. Por fim, o Feedback e Suporte se comunica com o Controlador de Tarefas para que os feedbacks dos usuários sejam recebidos e armazenados no sistema.
