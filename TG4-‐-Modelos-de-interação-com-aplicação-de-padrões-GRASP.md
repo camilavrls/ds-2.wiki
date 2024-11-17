@@ -1,7 +1,7 @@
 ## Crie um diagrama de sequência de projeto, considerando o caso de uso principal do sistema.
 O caso de uso principal do sistema é o caso de uso de "Check-in de Tarefa", o morador abre o aplicativo, seleciona uma tarefa e marca como concluída, anexando uma foto como comprovação. O sistema salva a tarefa concluída, move-a para a lista de finalizadas e envia uma notificação aos outros moradores, informando sobre a conclusão. Esse fluxo garante que a tarefa seja registrada e comunicada de forma segura e eficiente.
 <br>
-![image](https://github.com/user-attachments/assets/62a4bcd7-cfe0-4fa0-8a75-f89a7e10adfe)
+![image](https://github.com/user-attachments/assets/8f9b0fb2-2994-44eb-85ea-0486510b39bd)
 
 ## Aplique padrões GRASP para definir adequadamente responsabilidades aos objetos.
 Para definir adequadamente responsabilidades aos objetos, foram aplicados os seguintes padrões GRASP:
